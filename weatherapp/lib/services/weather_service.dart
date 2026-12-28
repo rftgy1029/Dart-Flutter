@@ -97,7 +97,7 @@ class WeatherService {
   ) {
     final times = hourly['time'] as List<dynamic>;
     final temperatures = hourly['temperature_2m'] as List<dynamic>;
-    final probabilities = hourly['precipitation_probability'] as List<dynamic>;
+    final probabilities = hourly['precipitation_probability'] as List<dynamic>?;
     final codes = hourly['weather_code'] as List<dynamic>;
 
     final items = <HourlyWeather>[];
@@ -114,8 +114,7 @@ class WeatherService {
         HourlyWeather(
           time: time,
           temperature: (temperatures[index] as num).toDouble(),
-          precipitationProbability:
-              (probabilities[index] as num?)?.toInt() ?? 0,
+          precipitationProbability: _probabilityAt(probabilities, index),
           weatherCode: (codes[index] as num).toInt(),
         ),
       );
@@ -133,7 +132,7 @@ class WeatherService {
     final maxTemps = daily['temperature_2m_max'] as List<dynamic>;
     final minTemps = daily['temperature_2m_min'] as List<dynamic>;
     final probabilities =
-        daily['precipitation_probability_max'] as List<dynamic>;
+        daily['precipitation_probability_max'] as List<dynamic>?;
     final codes = daily['weather_code'] as List<dynamic>;
 
     return List.generate(dates.length, (index) {
@@ -141,10 +140,15 @@ class WeatherService {
         date: DateTime.parse(dates[index] as String),
         maxTemperature: (maxTemps[index] as num).toDouble(),
         minTemperature: (minTemps[index] as num).toDouble(),
-        precipitationProbability: (probabilities[index] as num?)?.toInt() ?? 0,
+        precipitationProbability: _probabilityAt(probabilities, index),
         weatherCode: (codes[index] as num).toInt(),
       );
     });
+  }
+
+  int? _probabilityAt(List<dynamic>? values, int index) {
+    if (values == null || index >= values.length) return null;
+    return (values[index] as num?)?.toInt();
   }
 
   double _doubleAt(Map<String, dynamic> json, String key) {
