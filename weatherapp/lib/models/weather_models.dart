@@ -110,7 +110,7 @@ class HourlyWeather {
 
   final DateTime time;
   final double temperature;
-  final int precipitationProbability;
+  final int? precipitationProbability;
   final int weatherCode;
 }
 
@@ -126,6 +126,6 @@ class DailyWeather {
   final DateTime date;
   final double maxTemperature;
   final double minTemperature;
-  final int precipitationProbability;
+  final int? precipitationProbability;
   final int weatherCode;
 }

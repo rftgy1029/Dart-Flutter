@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/weather_models.dart';
 import '../services/weather_service.dart';
+import '../widgets/precipitation_chance.dart';
 
 class WeatherHomePage extends StatefulWidget {
   const WeatherHomePage({required this.initialCity, super.key});
@@ -540,7 +541,8 @@ class _MetricsGrid extends StatelessWidget {
             crossAxisCount: columns,
             crossAxisSpacing: 12,
             mainAxisSpacing: 12,
-            childAspectRatio: columns == 1 ? 4.6 : 2.7,
+            mainAxisExtent: columns == 1 ? 84 : null,
+            childAspectRatio: 2.7,
           ),
           itemBuilder: (context, index) => metrics[index],
         );
@@ -669,25 +671,7 @@ class _HourlyForecastSection extends StatelessWidget {
                           color: Color(0xFF202124),
                         ),
                       ),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          const Icon(
-                            Icons.water_drop_outlined,
-                            size: 14,
-                            color: Color(0xFF1A73E8),
-                          ),
-                          const SizedBox(width: 2),
-                          Text(
-                            '${hour.precipitationProbability}%',
-                            style: const TextStyle(
-                              color: Color(0xFF1A73E8),
-                              fontSize: 12,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                        ],
-                      ),
+                      PrecipitationChance(hour.precipitationProbability),
                     ],
                   ),
                 ),
@@ -747,33 +731,24 @@ class _DailyForecastSection extends StatelessWidget {
                         ),
                         const SizedBox(width: 14),
                         Expanded(
-                          child: Text(
-                            weatherLabel(day.weatherCode),
-                            style: const TextStyle(
-                              color: Color(0xFF5F6368),
-                              fontSize: 14,
-                              fontWeight: FontWeight.w400,
-                            ),
-                            overflow: TextOverflow.ellipsis,
+                          child: Wrap(
+                            alignment: WrapAlignment.spaceBetween,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            spacing: 4,
+                            children: [
+                              Text(
+                                weatherLabel(day.weatherCode),
+                                style: const TextStyle(
+                                  color: Color(0xFF5F6368),
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w400,
+                                ),
+                              ),
+                              PrecipitationChance(day.precipitationProbability),
+                            ],
                           ),
                         ),
-                        if (day.precipitationProbability > 0) ...[
-                          const Icon(
-                            Icons.water_drop_outlined,
-                            size: 14,
-                            color: Color(0xFF1A73E8),
-                          ),
-                          const SizedBox(width: 2),
-                          Text(
-                            '${day.precipitationProbability}%',
-                            style: const TextStyle(
-                              color: Color(0xFF1A73E8),
-                              fontSize: 12,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                          const SizedBox(width: 10),
-                        ],
+                        const SizedBox(width: 10),
                         SizedBox(
                           width: 60,
                           child: Text(
